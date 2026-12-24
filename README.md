@@ -6,8 +6,6 @@ openFPGA core **RndMnkIII.IkariWarriors** for the Analogue Pocket, version 1.0, 
 
 > **This core is a port of the original MiSTer core by @RndMnkIII, [Arcade-IkariWarriors_MiSTer](https://github.com/RndMnkIII/Arcade-IkariWarriors_MiSTer).** The recreation of the arcade hardware is the same code, taken directly from that repository. This repository holds only what is specific to the Analogue Pocket.
 
-Status: it builds and meets timing, but it has not been tested on hardware yet.
-
 Follow core updates and news on Twitter: [@RndMnkIII](https://twitter.com/RndMnkIII). This project is a hobby, but it requires investing in arcade game boards and specific tools, so any donation is welcome: [ko-fi.com/rndmnkiii](https://ko-fi.com/rndmnkiii).
 
 ## The games
