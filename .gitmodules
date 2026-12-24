@@ -1,4 +1,4 @@
 [submodule "common"]
 	path = common
 	url = https://github.com/RndMnkIII/Arcade-IkariWarriors_MiSTer.git
-	branch = pocket
+	branch = main
