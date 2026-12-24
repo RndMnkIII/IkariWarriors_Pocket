@@ -41,7 +41,7 @@ This writes `ikari.rom`, `ikarijp.rom`, `victroad.rom` and `dogosoke.rom` (the o
 | Start | Start | 1 | 2 |
 | Coin | Select | 5 | 6 |
 
-The original rotary joystick is emulated with L and R. The keyboard is a PS/2 keyboard on the Analogizer SNAC port. When it is used together with a NES or SNES pad, the pad is always player 2 and the P2 keys work too.
+The original rotary joystick is emulated with L and R. The keyboard is a PS/2 keyboard on the Analogizer SNAC port. When it is used together with a NES or SNES pad on the pass-through of the PS/2 SNAC adapter, that single pad is player 1: the pad and the P1 keys control player 1 at the same time, and the P2 keys control player 2.
 
 ## Core menu
 * **Reset Game**.

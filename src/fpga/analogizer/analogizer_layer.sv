@@ -441,9 +441,10 @@ reg use_p1, use_p2, from2_p1, from2_p2;
 always @* begin
     use_p1 = 1'b0; use_p2 = 1'b0; from2_p1 = 1'b0; from2_p2 = 1'b0;
     // a GunCon or a keyboard without pads (type 0xF) leaves the Pocket words alone
-    // keyboard with one NES / SNES pad (types 0xC, 0xD): the pad is always player 2
+    // keyboard with one NES / SNES pad (types 0xC, 0xD): the pad is player 1, together
+    // with the P1 keys of the keyboard (the core ORs both sources)
     if (ana_ena_74 && (cont_type_74 == 5'hC || cont_type_74 == 5'hD)) begin
-        use_p2 = 1'b1;
+        use_p1 = 1'b1;
     end else if (ana_ena_74 && cont_type_74 != 5'h0 && cont_type_74 != 5'hF && !gun_active_74) begin
         case (assign_ovr_en ? assign_ovr : cont_assign_74[1:0])
             2'd0:    begin use_p1 = 1'b1; end

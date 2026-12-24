@@ -25,7 +25,7 @@ With **Game speed** at NTSC 59.94 Hz (default) the rotated modes have exact NTSC
 Yamaha Y8950 (MSX-AUDIO) with its ADPCM unit, for the digitized voices and sound effects of Victory Road and Dogou Souken.
 
 ### SNAC controllers
-Two players at most: DB15 arcade sticks, NES / SNES, PSX, N64, and PS/2 keyboard (alone or with a NES, SNES or DB15 pad on the pass-through). Players are assigned in `analogizer.bin` or with the core menu option **SNAC pads**.
+Two players at most: DB15 arcade sticks, NES / SNES (one or two pads), PSX, N64, and PS/2 keyboard (alone or with a NES, SNES or DB15 pad on the pass-through). With the PS/2 SNAC adapter only one NES or SNES pad can be used, and it is player 1 together with the P1 keys of the keyboard: the core takes player 1 input from both at the same time. Players are assigned in `analogizer.bin` or with the core menu option **SNAC pads**.
 
 ## Installation
 1. Unzip `IkariWarriors-Pocket-1.0.zip` onto the root of the SD card.
