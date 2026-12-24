@@ -6,7 +6,7 @@
 // height, centred, black at both sides. Every output frame has standard timing:
 //   mode 0  480i NTSC (SMPTE 170M): 525 lines in two fields, equalising pulses, serrated
 //           vertical sync, half line offset          (RGBS and YPbPr on a 15 kHz CRT)
-//   mode 1  480p (SMPTE 293M / CEA-861): 525 lines, 6 lines of serrated vertical sync (YPbPr)
+//   mode 1  480p (CEA-770.2): 525 lines, 6 lines of serrated vertical sync (YPbPr)
 //   mode 2  VGA 640x480 (VESA): negative syncs                                (SVGA)
 // With clk = 52.263896 MHz the game runs at 60000/1001 = 59.94 Hz and one game frame is one
 // NTSC field (480i) or one frame (480p, VGA): 15.734 kHz or 31.469 kHz.
@@ -185,7 +185,7 @@ module ikari_rotate (
     wire [9:0]  img_w = vga ? 10'd374 : 10'd378;                         // 3/4 of the height
     wire [10:0] img_h = il_q ? 11'd276 : vga ? 11'd293 : 11'd275;        // centred in DE
 
-    // first active line: CEA-861 line 22 and 285 (480i), 43 (480p), VGA line 36
+    // first active line: CEA-770.2 line 22 and 285 (480i), 43 (480p), VGA line 36
     wire [9:0] v_first = il_q ? (field ? 10'd284 : 10'd21) : vga ? 10'd35 : 10'd42;
     wire [9:0] v_count = il_q ? 10'd240 : 10'd480;
 

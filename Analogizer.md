@@ -76,7 +76,7 @@ For component inputs that accept 15 kHz: CRT TVs with component input, PVMs and 
 
 ### YPbPr 480p (mode 2, menu **Rotated YPbPr** = 480p)
 For component inputs that accept 31 kHz: most flat TVs, PVMs/BVMs with 31 kHz support, and scalers.
-* 480p (SMPTE 293M / CEA-861): 525 progressive lines, 31.469 kHz, 59.94 Hz.
+* 480p (CEA-770.2): 525 progressive lines, 31.469 kHz, 59.94 Hz.
 * Sync on Y with 6 lines of serrated vertical sync.
 
 The **Rotated YPbPr** option only matters in YPbPr with rotation on. RGBS always uses 480i, and SVGA always uses 640x480.
@@ -109,7 +109,7 @@ The core menu option **Game speed** changes the clock of the whole game board, a
 | NTSC 59.94 Hz (default) | 59.94 Hz | 15.734 kHz in 480i | 31.469 kHz |
 | Native 61.47 Hz | 61.47 Hz | about 2.5 % faster | about 2.5 % faster |
 
-* At **NTSC 59.94 Hz**, the rotated modes have exact NTSC, CEA-861 or VESA timing.
+* At **NTSC 59.94 Hz**, the rotated modes have exact NTSC, CEA-770.2 or VESA timing.
 * At **native 61.47 Hz**, the game runs at the speed of the original board. Every frequency rises by about 2.5 %, so the output is no longer strictly NTSC or VESA. Many CRTs accept it, but some monitors and scalers may not. The rate is also slightly above the range documented by Analogue (about 47 to 61 Hz).
 * The Y/C colour subcarrier is corrected for both speeds.
 * Changing **Game speed** restarts the game.

@@ -22,7 +22,7 @@ New core menu option **Analog rotate** (Off, 90 CW, 90 CCW): the vertical game i
 | RGsB | 240p, 15 kHz | not rotated |
 | Y/C NTSC / PAL | 240p, 15 kHz | not rotated |
 
-With **Game speed** at NTSC 59.94 Hz (default) the rotated modes have exact NTSC, CEA-861 or VESA timing. **Native 61.47 Hz** runs the game at the original board speed.
+With **Game speed** at NTSC 59.94 Hz (default) the rotated modes have exact NTSC, CEA-770.2 or VESA timing. **Native 61.47 Hz** runs the game at the original board speed.
 
 ### ADPCM sound in Victory Road and Dogou Souken
 Yamaha Y8950 (MSX-AUDIO) with its ADPCM unit, for the digitized voices and sound effects of Victory Road and Dogou Souken.
