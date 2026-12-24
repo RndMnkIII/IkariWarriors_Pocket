@@ -124,10 +124,18 @@ jobs:
         id: tag
         env:
           GH_TOKEN: ${{ github.token }}
+          HEAD_MSG: ${{ github.event.head_commit.message }}
         run: |
           [ -f .github/release-tag ] || { echo "no release-tag"; exit 0; }
           tag=$(tr -d ' \r\n' < .github/release-tag)
-          if gh release view "$tag" >/dev/null 2>&1; then echo "$tag already published"; exit 0; fi
+          if gh release view "$tag" >/dev/null 2>&1; then
+            # A push whose head commit message holds [republish] replaces that release
+            # (and moves its tag to this commit); any other push leaves it alone.
+            case "$HEAD_MSG" in
+              *"[republish]"*) gh release delete "$tag" --cleanup-tag -y ;;
+              *) echo "$tag already published"; exit 0 ;;
+            esac
+          fi
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
       - uses: actions/download-artifact@v4
