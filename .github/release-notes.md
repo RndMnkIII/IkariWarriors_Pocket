@@ -2,7 +2,10 @@ First release of **Ikari Warriors / Victory Road for Analogue Pocket**, a port o
 
 Supported sets: Ikari Warriors, Ikari (Japan), Victory Road and Dogou Souken.
 
-## What's new
+## Changes in 1.0.1
+- Fixed the platform image (banner): the two bytes of each pixel were swapped. No changes to the core logic.
+
+## What's new in 1.0
 
 ### Native Analogizer support
 Analog video and SNAC controllers through the Analogizer adapter. **The recommended way to configure the core is [Analogizer Toolbox](https://github.com/RndMnkIII/AnalogizerToolbox)**: run it on the Pocket, pick the video mode and the SNAC controller, and it writes `Assets/analogizer/common/analogizer.bin`, which this core reads at start-up. All the options are explained in [Analogizer.md](https://github.com/RndMnkIII/IkariWarriors_Pocket/blob/main/Analogizer.md).
@@ -28,7 +31,7 @@ Yamaha Y8950 (MSX-AUDIO) with its ADPCM unit, for the digitized voices and sound
 Two players at most: DB15 arcade sticks, NES / SNES (one or two pads), PSX, N64, and PS/2 keyboard (alone or with a NES, SNES or DB15 pad on the pass-through). With the PS/2 SNAC adapter only one NES or SNES pad can be used, and it is player 1 together with the P1 keys of the keyboard: the core takes player 1 input from both at the same time. Players are assigned in `analogizer.bin` or with the core menu option **SNAC pads**.
 
 ## Installation
-1. Unzip `IkariWarriors-Pocket-1.0.zip` onto the root of the SD card.
+1. Unzip `IkariWarriors-Pocket-1.0.1.zip` onto the root of the SD card.
 2. Build the ROM files from your own MAME sets (no ROMs are distributed):
    ```
    git clone --recursive https://github.com/RndMnkIII/IkariWarriors_Pocket
