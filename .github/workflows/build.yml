@@ -106,3 +106,42 @@ jobs:
             src/fpga/output_files/*.rpt
             src/fpga/output_files/*.summary
           if-no-files-found: ignore
+
+  # Publishes the release named in .github/release-tag (notes: .github/release-notes.md)
+  # once, after a successful build on main. The SD card ZIP is attached as
+  # IkariWarriors-Pocket-<tag>.zip.
+  release:
+    name: Release
+    needs: [sim, build]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tag to publish
+        id: tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f .github/release-tag ] || { echo "no release-tag"; exit 0; }
+          tag=$(tr -d ' \r\n' < .github/release-tag)
+          if gh release view "$tag" >/dev/null 2>&1; then echo "$tag already published"; exit 0; fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/download-artifact@v4
+        if: steps.tag.outputs.tag != ''
+        with:
+          name: IkariWarriors-Pocket
+
+      - name: Publish
+        if: steps.tag.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          mv IkariWarriors-Pocket-*.zip "IkariWarriors-Pocket-$TAG.zip"
+          gh release create "$TAG" "IkariWarriors-Pocket-$TAG.zip" \
+            --target "$GITHUB_SHA" --title "Ikari Warriors / Victory Road for Analogue Pocket $TAG" \
+            --notes-file .github/release-notes.md

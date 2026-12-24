@@ -19,7 +19,7 @@ Contents:
 * The core reads the file when it starts. Without it, the output is RGBS with no SNAC controller.
 
 ## 2. analogizer.bin
-The file is made with the Analogizer configuration tool and is shared by every Analogizer core. It holds:
+**The recommended way to make it is [Analogizer Toolbox](https://github.com/RndMnkIII/AnalogizerToolbox)**, a configuration core for the Pocket: run it, pick the options and it writes `Assets/analogizer/common/analogizer.bin`. The file is shared by every Analogizer core. It holds:
 
 | Setting | What it chooses |
 |---|---|

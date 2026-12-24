@@ -13,11 +13,11 @@ Ikari Warriors and Victory Road are run and gun vertical shooters developed by S
 
 Ikari Warriors follows Ralf Jones and Clark Steel (Paul and Vince outside Japan) battling through hordes of enemies. According to designer Keiko Iju, the game was inspired by the Rambo films of the time. Its name comes from the Japanese title of Rambo: First Blood Part II (Rambo: Ikari no Dasshutsu, "The Angry Escape").
 
-Supported sets: Ikari Warriors, Ikari (Japan), Victory Road and Dogou Souken.
+Supported sets: Ikari Warriors, Ikari (Japan), Victory Road and Dogou Souken. Victory Road and Dogou Souken include the Yamaha Y8950 (MSX-AUDIO) with its ADPCM unit, for their digitized voices and sound effects.
 
 ## Installation
-1. Get the package: the `IkariWarriors-Pocket` artifact of the latest successful run in the Actions tab (or a release, once published).
-2. Unzip the inner `IkariWarriors-Pocket-*.zip` onto the root of the SD card.
+1. Download `IkariWarriors-Pocket-<version>.zip` from [Releases](https://github.com/RndMnkIII/IkariWarriors_Pocket/releases). Development builds are the `IkariWarriors-Pocket` artifact of each run in the Actions tab.
+2. Unzip it onto the root of the SD card.
 3. Build the ROM files from your own MAME sets (Python 3). No ROMs are distributed.
 
 ```
@@ -27,7 +27,7 @@ python3 IkariWarriors_Pocket/tools/make_rom.py <folder with the MAME zips> -o <S
 
 This writes `ikari.rom`, `ikarijp.rom`, `victroad.rom` and `dogosoke.rom` (the ones whose zips are found) to `Assets/ikariwarriors/common/`. The ROM layout is read from the `.mra` files of the MiSTer core, so both cores always use the same sets. When the core starts, pick the game.
 
-4. For the Analogizer, put your `analogizer.bin` in `Assets/analogizer/common/`. See [Analogizer.md](Analogizer.md).
+4. Configure the Analogizer with **[Analogizer Toolbox](https://github.com/RndMnkIII/AnalogizerToolbox)**, the recommended method: it writes `Assets/analogizer/common/analogizer.bin`, which this core reads at start-up. See [Analogizer.md](Analogizer.md).
 
 **Remove any game cartridge from the Pocket:** the core drives the cartridge port for the Analogizer.
 
@@ -55,7 +55,7 @@ The original rotary joystick is emulated with L and R. The keyboard is a PS/2 ke
 The Pocket screen and the Dock show the game with the openFPGA scaler.
 
 ## Analogizer
-Video modes, screen rotation and SNAC controllers are explained in detail in **[Analogizer.md](Analogizer.md)**. In short:
+The core is configured with **[Analogizer Toolbox](https://github.com/RndMnkIII/AnalogizerToolbox)**. Video modes, screen rotation and SNAC controllers are explained in detail in **[Analogizer.md](Analogizer.md)**. In short:
 
 * Without rotation (native picture): RGBS, RGsB, YPbPr, Y/C (NTSC and PAL) at 15 kHz, and the SVGA scandoubler (31 kHz, scanlines or HQ2x).
 * With rotation (picture upright on a horizontal screen): RGBS 480i, YPbPr 480i or 480p, and SVGA 640x480.

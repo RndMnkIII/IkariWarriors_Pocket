@@ -1,0 +1,40 @@
+First release of **Ikari Warriors / Victory Road for Analogue Pocket**, a port of the original MiSTer core by @RndMnkIII ([Arcade-IkariWarriors_MiSTer](https://github.com/RndMnkIII/Arcade-IkariWarriors_MiSTer)). The arcade hardware is the same code as the MiSTer core, shared through the `common/` submodule.
+
+Supported sets: Ikari Warriors, Ikari (Japan), Victory Road and Dogou Souken.
+
+## What's new
+
+### Native Analogizer support
+Analog video and SNAC controllers through the Analogizer adapter. **The recommended way to configure the core is [Analogizer Toolbox](https://github.com/RndMnkIII/AnalogizerToolbox)**: run it on the Pocket, pick the video mode and the SNAC controller, and it writes `Assets/analogizer/common/analogizer.bin`, which this core reads at start-up. All the options are explained in [Analogizer.md](https://github.com/RndMnkIII/IkariWarriors_Pocket/blob/main/Analogizer.md).
+
+### Rotated picture
+New core menu option **Analog rotate** (Off, 90 CW, 90 CCW): the vertical game is shown upright on a normal horizontal screen, scaled to the full height of a 480-line frame with black side bars. The rotation uses a frame buffer in the Pocket's PSRAM and only affects the Analogizer output.
+
+### Video modes
+| Analogizer mode | Native picture (Rotate Off) | Rotated picture (90 CW / CCW) |
+|---|---|---|
+| RGBS | 240p, 15 kHz | 480i NTSC (equalising pulses, serrated vsync) |
+| YPbPr | 240p, 15 kHz | 480i or 480p (menu **Rotated YPbPr**) |
+| SVGA | Scandoubler, 31 kHz, scanlines 0 / 25 / 50 / 75 % or HQ2x | 640x480 VESA |
+| RGsB | 240p, 15 kHz | not rotated |
+| Y/C NTSC / PAL | 240p, 15 kHz | not rotated |
+
+With **Game speed** at NTSC 59.94 Hz (default) the rotated modes have exact NTSC, CEA-861 or VESA timing. **Native 61.47 Hz** runs the game at the original board speed.
+
+### ADPCM sound in Victory Road and Dogou Souken
+Yamaha Y8950 (MSX-AUDIO) with its ADPCM unit, for the digitized voices and sound effects of Victory Road and Dogou Souken.
+
+### SNAC controllers
+Two players at most: DB15 arcade sticks, NES / SNES, PSX, N64, and PS/2 keyboard (alone or with a NES, SNES or DB15 pad on the pass-through). Players are assigned in `analogizer.bin` or with the core menu option **SNAC pads**.
+
+## Installation
+1. Unzip `IkariWarriors-Pocket-1.0.zip` onto the root of the SD card.
+2. Build the ROM files from your own MAME sets (no ROMs are distributed):
+   ```
+   git clone --recursive https://github.com/RndMnkIII/IkariWarriors_Pocket
+   python3 IkariWarriors_Pocket/tools/make_rom.py <folder with the MAME zips> -o <SD card root>
+   ```
+3. Configure the Analogizer with [Analogizer Toolbox](https://github.com/RndMnkIII/AnalogizerToolbox).
+4. Remove any game cartridge from the Pocket: the core drives the cartridge port for the Analogizer.
+
+Controls, core menu and credits: [README](https://github.com/RndMnkIII/IkariWarriors_Pocket#readme).
