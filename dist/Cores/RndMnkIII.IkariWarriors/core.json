@@ -10,8 +10,8 @@
             "description": "SNK Ikari Warriors / Victory Road",
             "author": "RndMnkIII",
             "url": "https://github.com/RndMnkIII/IkariWarriors_Pocket",
-            "version": "1.0.1",
-            "date_release": "2026-12-24"
+            "version": "1.1.0",
+            "date_release": "2026-12-25"
         },
         "framework": {
             "target_product": "Analogue Pocket",
