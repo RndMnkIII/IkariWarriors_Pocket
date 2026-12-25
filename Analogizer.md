@@ -110,6 +110,7 @@ The core menu option **Game speed** changes the clock of the whole game board, a
 | Native 61.47 Hz | 61.47 Hz | about 2.5 % faster | about 2.5 % faster |
 
 * At **NTSC 59.94 Hz**, the rotated modes have exact NTSC, CEA-770.2 or VESA timing.
+* The menu option **Rotated filter** selects **Sharp** (one source row per line) or **Smooth** (vertical blend of the two rows a line covers: less 480i flicker and more even row heights, with a slightly softer picture). It adds no frame of latency.
 * At **native 61.47 Hz**, the game runs at the speed of the original board. Every frequency rises by about 2.5 %, so the output is no longer strictly NTSC or VESA. Many CRTs accept it, but some monitors and scalers may not. The rate is also slightly above the range documented by Analogue (about 47 to 61 Hz).
 * The Y/C colour subcarrier is corrected for both speeds.
 * Changing **Game speed** restarts the game.

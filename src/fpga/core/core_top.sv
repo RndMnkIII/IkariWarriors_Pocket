@@ -344,6 +344,7 @@ reg  [15:0] dsw_74      = 16'hFFFF;
 reg  [1:0]  rotspd_74   = 2'd0;
 reg  [1:0]  anarot_74   = 2'd0;            // 0 off, 1 90 cw, 2 90 ccw
 reg         ypbpr480p_74 = 1'b0;           // rotated YPbPr: 0 480i, 1 480p
+reg         smooth_74   = 1'b0;            // rotated filter: 0 sharp, 1 smooth
 reg         native_74   = 1'b0;           // game speed: 0 NTSC 59.94 Hz, 1 native 61.47 Hz
 reg  [2:0]  padmap_74   = 3'd0;            // 0 analogizer.bin, 1..4 assignment 0..3
 reg  [16:0] hrst_cnt    = 17'd0;            // 1 ms
@@ -359,6 +360,7 @@ always @(posedge clk_74a) begin
         32'hF1000008: anarot_74     <= bridge_wr_data[1:0];          // analog rotation
         32'hF100000C: ypbpr480p_74  <= bridge_wr_data[0];            // rotated YPbPr format
         32'hF100003C: native_74     <= bridge_wr_data[0];            // game speed
+        32'hF1000040: smooth_74     <= bridge_wr_data[0];            // rotated filter
         32'hF1000038: padmap_74     <= bridge_wr_data[2:0];          // SNAC pad players
         32'hF1000010: dsw_74[0]     <= bridge_wr_data[0];            // no-kill / invulnerability
         32'hF1000014: dsw_74[1]     <= bridge_wr_data[0];            // fire buttons
@@ -386,6 +388,7 @@ always @(posedge clk_74a) begin
     32'hF1000008: bridge_rd_data <= {30'd0, anarot_74};
     32'hF100000C: bridge_rd_data <= {31'd0, ypbpr480p_74};
     32'hF100003C: bridge_rd_data <= {31'd0, native_74};
+    32'hF1000040: bridge_rd_data <= {31'd0, smooth_74};
     32'hF1000038: bridge_rd_data <= {29'd0, padmap_74};
     32'hF1000010: bridge_rd_data <= {31'd0, dsw_74[0]};
     32'hF1000014: bridge_rd_data <= {31'd0, dsw_74[1]};
@@ -565,6 +568,7 @@ reg [1:0]  rotspd_s, rotspd;
 reg        hrst_s, hrst;
 reg [1:0]  anarot_s, anarot;
 reg        ypbpr480p_s, ypbpr480p;
+reg        smooth_s, smooth;
 always @(posedge clk_core) begin
     {game, game_s}     <= {game_s, game_74};
     {dsw, dsw_s}       <= {dsw_s, dsw_74};
@@ -572,6 +576,7 @@ always @(posedge clk_core) begin
     {hrst, hrst_s}     <= {hrst_s, hrst_74};
     {anarot, anarot_s} <= {anarot_s, anarot_74};
     {ypbpr480p, ypbpr480p_s} <= {ypbpr480p_s, ypbpr480p_74};
+    {smooth, smooth_s} <= {smooth_s, smooth_74};
 end
 
 // ================================================================= resets
@@ -757,20 +762,29 @@ generate if (ROTATE_FB) begin : g_rotate
     end
 
     wire        active, hb;
-    wire [11:0] rgb4;
+    wire [11:0] rgb4, rgb4_b;
+    wire [1:0]  mix;
     ikari_rotate u_rotate (
-        .clk ( clk_core ), .enable ( rot_ena ), .ccw ( rot_ccw ), .mode ( rot_mode ),
+        .clk ( clk_core ), .enable ( rot_ena ), .ccw ( rot_ccw ), .mode ( rot_mode ), .smooth ( smooth ),
         .in_ce ( px_ce ), .in_rgb ( px_rgb4 ), .in_hs ( px_hs ), .in_hb ( px_hb ), .in_vb ( px_vb ),
         .out_active ( active ), .out_ce ( rot_ce ), .out_rgb ( rgb4 ),
+        .out_rgb_b ( rgb4_b ), .out_mix ( mix ),
         .out_hs ( rot_hs ), .out_vs ( rot_vs ), .out_cs ( rot_cs ), .out_hb ( hb ), .out_vb (),
         .cram0_a ( cram0_a ), .cram0_dq ( cram0_dq ), .cram0_adv_n ( cram0_adv_n ),
         .cram0_ce_n ( cram0_ce0_n ), .cram0_oe_n ( cram0_oe_n ), .cram0_we_n ( cram0_we_n ),
         .cram1_a ( cram1_a ), .cram1_dq ( cram1_dq ), .cram1_adv_n ( cram1_adv_n ),
         .cram1_ce_n ( cram1_ce0_n ), .cram1_oe_n ( cram1_oe_n ), .cram1_we_n ( cram1_we_n )
     );
-    RGB4bit_LUT u_rot_r (.COL_4BIT(rgb4[11:8]), .COL_8BIT(rot_rgb[23:16]));
-    RGB4bit_LUT u_rot_g (.COL_4BIT(rgb4[7:4]),  .COL_8BIT(rot_rgb[15:8]));
-    RGB4bit_LUT u_rot_b (.COL_4BIT(rgb4[3:0]),  .COL_8BIT(rot_rgb[7:0]));
+    // both rows to 8 bits, then the filter; registered between two output pixels
+    wire [23:0] rgb_a, rgb_b, rgb_mix;
+    reg  [23:0] rgb_q = 24'd0;
+    for (genvar i = 0; i < 3; i++) begin : g_channel
+        RGB4bit_LUT u_a (.COL_4BIT(rgb4[4*i +: 4]),   .COL_8BIT(rgb_a[8*i +: 8]));
+        RGB4bit_LUT u_b (.COL_4BIT(rgb4_b[4*i +: 4]), .COL_8BIT(rgb_b[8*i +: 8]));
+        ikari_mix u_mix (.a(rgb_a[8*i +: 8]), .b(rgb_b[8*i +: 8]), .mix(mix), .y(rgb_mix[8*i +: 8]));
+    end
+    always @(posedge clk_core) rgb_q <= rgb_mix;
+    assign rot_rgb = rgb_q;
     assign rot_sel = active & rot_ena;
     assign rot_de  = ~hb;
     assign cram0_ub_n = 0;
