@@ -778,7 +778,8 @@ generate if (ROTATE_FB) begin : g_rotate
     // both rows to 8 bits, then the filter; registered between two output pixels
     wire [23:0] rgb_a, rgb_b, rgb_mix;
     reg  [23:0] rgb_q = 24'd0;
-    for (genvar i = 0; i < 3; i++) begin : g_channel
+    genvar i;
+    for (i = 0; i < 3; i = i + 1) begin : g_channel
         RGB4bit_LUT u_a (.COL_4BIT(rgb4[4*i +: 4]),   .COL_8BIT(rgb_a[8*i +: 8]));
         RGB4bit_LUT u_b (.COL_4BIT(rgb4_b[4*i +: 4]), .COL_8BIT(rgb_b[8*i +: 8]));
         ikari_mix u_mix (.a(rgb_a[8*i +: 8]), .b(rgb_b[8*i +: 8]), .mix(mix), .y(rgb_mix[8*i +: 8]));
