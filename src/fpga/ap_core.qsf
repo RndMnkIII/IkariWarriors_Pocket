@@ -750,7 +750,7 @@ set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
 
 # ---- APF (Analogue, unmodified)
 set_global_assignment -name VERILOG_MACRO "IKARI_EXT_GFX=1"
-set_global_assignment -name SEED 1
+set_global_assignment -name SEED 2
 set_global_assignment -name QIP_FILE apf/apf.qip
 set_global_assignment -name SYSTEMVERILOG_FILE core/core_top.sv
 set_global_assignment -name VERILOG_FILE core/core_bridge_cmd.v
