@@ -138,6 +138,22 @@ module tb;
         pulse_w = r < 6 ? 120 : r < 12 ? 1415 : r < 18 ? 120 : 246;
     endfunction
 
+    // 480i hsync (colour burst reference of the Y/C encoder): one 4.7 us pulse per line,
+    // continuous across both fields
+    integer hs_t = 0, hs_n = 0;
+    reg hs_q = 0;
+    always @(posedge clk) begin
+        hs_q <= hs;
+        if (!checking || mode != 0) hs_n <= 0;
+        else begin
+            if (hs && !hs_q) begin
+                if (hs_n > 0 && !near_(t - hs_t, 3322, 3)) fail("480i hsync period", t - hs_t, 3322);
+                hs_t <= t; hs_n <= hs_n + 1;
+            end
+            if (!hs && hs_q && hs_n > 0 && !near_(t - hs_t, 246, 1)) fail("480i hsync width", t - hs_t, 246);
+        end
+    end
+
     task check_sync;
         integer i, j, h, n, d, first, lines;
         begin

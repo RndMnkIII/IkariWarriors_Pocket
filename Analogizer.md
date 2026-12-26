@@ -34,17 +34,17 @@ The video mode in `analogizer.bin` sets the signal type. The rotation option ([s
 | # | Mode | Without rotation | With rotation |
 |---|---|---|---|
 | 0 | RGBS | 240p, 15 kHz, composite sync | **480i** NTSC, 15 kHz |
-| 1 | RGsB (sync on green) | 240p, 15 kHz | not rotated (240p native) |
+| 1 | RGsB (sync on green) | 240p, 15 kHz | **480i** NTSC, 15 kHz |
 | 2 | YPbPr (component) | 240p, 15 kHz | **480i or 480p** (menu **Rotated YPbPr**) |
-| 3 | Y/C NTSC (S-Video / composite) | 240p, 15 kHz | not rotated (240p native) |
-| 4 | Y/C PAL (S-Video / composite) | 240p, 15 kHz, PAL colour | not rotated (240p native) |
+| 3 | Y/C NTSC (S-Video / composite) | 240p, 15 kHz | **480i** NTSC, 15 kHz |
+| 4 | Y/C PAL (S-Video / composite) | 240p, 15 kHz, PAL colour | **480i**, 15 kHz, PAL colour (NTSC timing) |
 | 5 | SVGA scandoubler, no scanlines | 31 kHz, 240p lines doubled | **640x480** VESA |
 | 6 | SVGA scandoubler, scanlines 25% | 31 kHz, 240p lines doubled | **640x480** VESA, with the scanline setting |
 | 7 | SVGA scandoubler, scanlines 50% | 31 kHz, 240p lines doubled | **640x480** VESA, with the scanline setting |
 | 8 | SVGA scandoubler, scanlines 75% | 31 kHz, 240p lines doubled | **640x480** VESA, with the scanline setting |
 | 9 | SVGA scandoubler, HQ2x | 31 kHz, HQ2x filter | **640x480** VESA, without HQ2x |
 
-**Rotation only works in RGBS, YPbPr and the SVGA modes (0, 2 and 5 to 9).** With RGsB and Y/C (1, 3 and 4) the picture is always the native one, even when rotation is on in the menu.
+**Rotation works in every video mode.** In RGsB and Y/C the rotated picture is 480i with the same timing as RGBS. Y/C PAL carries PAL colour on that 525-line, 59.94 Hz timing, so the TV must accept PAL 60.
 
 ## 4. Screen rotation
 Ikari Warriors and Victory Road are vertical games. The board makes a 288x216 raster that the arcade monitor showed turned on its side. On the analog output there are two ways to view it:
@@ -64,7 +64,7 @@ The rotation is done with a frame buffer in the two PSRAMs of the Pocket. One ho
 ## 5. Rotated output formats
 When the picture is rotated, the output is no longer the 240p of the arcade board. Each mode uses a standard 480-line format, so TVs, monitors and scalers accept it as a normal signal. With **Game speed** at NTSC 59.94 Hz, one game frame is exactly one NTSC field (480i) or one frame (480p and 640x480).
 
-### RGBS 480i (mode 0)
+### RGBS, RGsB and Y/C 480i (modes 0, 1, 3 and 4)
 For 15 kHz CRTs through SCART or a similar RGB input.
 * NTSC 480i (SMPTE 170M): 525 lines in two interlaced fields, 15.734 kHz, 59.94 fields per second.
 * Composite sync with equalising pulses and serrated vertical sync, and the half-line offset between fields. Many TVs need these to interlace correctly.
@@ -79,7 +79,7 @@ For component inputs that accept 31 kHz: most flat TVs, PVMs/BVMs with 31 kHz su
 * 480p (CEA-770.2): 525 progressive lines, 31.469 kHz, 59.94 Hz.
 * Sync on Y with 6 lines of serrated vertical sync.
 
-The **Rotated YPbPr** option only matters in YPbPr with rotation on. RGBS always uses 480i, and SVGA always uses 640x480.
+The **Rotated YPbPr** option only matters in YPbPr with rotation on. RGBS, RGsB and Y/C always use 480i, and SVGA always uses 640x480.
 
 ### SVGA 640x480 (modes 5 to 9)
 For VGA monitors and scalers with a VGA input.

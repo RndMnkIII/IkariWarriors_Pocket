@@ -2,6 +2,7 @@
 // Modified 2026-12-16 by Javier (RndMnkIII), Sega X Board port: GunCon ports of the SNAC module. See Analogizer.md.
 // Modified 2026-12-10 and 2026-12-11 by Javier (RndMnkIII): Generic HS/VS/blanking sampling restored for the multi-core wrapper; the configuration synchronizer uses analogizer_synch (no shift-register RAM inference); N64_PADS parameter passed to the SNAC module (N64 Joybus pads). Analogizer support only; core logic unchanged. See Analogizer.md.
 // Modified 2026-12-15 by Javier (RndMnkIII): i_busyr (clk_74a) is reset by the new input i_rst_74a, a clk_74a-domain reset, instead of i_rst_apf (clk_vid domain). See Analogizer.md.
+// Modified 2026-12-26 by Javier (RndMnkIII), IkariWarriors: RGsB and Y/C also show the rotated source.
 //This module encapsulates all Analogizer adapter signals
 // Original work by @RndMnkIII. With code modules from @MikeSimonson, @Mist-Project, @RandyS, @jotego, Scott Larson,  @tomasz and others.
 // Releases: 
@@ -90,7 +91,7 @@ module openFPGA_Pocket_Analogizer #(parameter MASTER_CLK_FREQ=50_000_000, parame
 	input  wire Hsync,
 	input  wire Vsync,
 	// Modified 2026-12-24 by Javier (RndMnkIII), IkariWarriors: a second video source with its own
-	// timing (rotated frame buffer) for RGBS, YPbPr and the SVGA modes
+	// timing (rotated frame buffer), used by every video mode
 	input  wire        i_rot_sel,
 	input  wire        i_rot_ce,
 	input  wire [23:0] i_rot_rgb,
@@ -401,12 +402,12 @@ end
 				BLANKnOut = 1'b1;
 			end
 			4'h1: begin //RGsB
-				Rout = R_fix[7:2]&{6{ANALOGIZER_DE}};
-				Gout = G_fix[7:2]&{6{ANALOGIZER_DE}};
-				Bout = B_fix[7:2]&{6{ANALOGIZER_DE}};
+				Rout = OUT_R[7:2]&{6{OUT_DE}};
+				Gout = OUT_G[7:2]&{6{OUT_DE}};
+				Bout = OUT_B[7:2]&{6{OUT_DE}};
 				HsyncOut = 1'b1;
-				VsyncOut = ANALOGIZER_CSYNC; //to DAC SYNC pin, SWITCH SOG ON
-				BLANKnOut = ANALOGIZER_DE;
+				VsyncOut = OUT_CSYNC; //to DAC SYNC pin, SWITCH SOG ON
+				BLANKnOut = OUT_DE;
 			end
 			4'h2: begin //YPbPr
 				Rout = PrOut[7:2];
@@ -461,11 +462,11 @@ end
 		.MULFLAG(CHROMA_MUL),
 		.CHRADD(CHROMA_ADD),
 		.CHRMUL(CHROMA_MUL),	
-		.hsync(HS),
-		.vsync(VS),
-		.csync(ANALOGIZER_CSYNC),
+		.hsync(i_rot_sel ? i_rot_hs : HS),
+		.vsync(i_rot_sel ? i_rot_vs : VS),
+		.csync(OUT_CSYNC),
 		.dout(yc_o),
-		.din({R_fix, G_fix, B_fix}), //24bits input
+		.din(i_rot_sel ? i_rot_rgb & {24{i_rot_de}} : {R_fix, G_fix, B_fix}), //24bits input
 		.hsync_o(),
 		.vsync_o(),
 		.csync_o(yc_cs) //24bits output

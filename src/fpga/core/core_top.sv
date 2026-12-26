@@ -734,8 +734,8 @@ end
 // openFPGA scaler). ROTATE_FB = 0 leaves the PSRAMs unused. Rotated when "Analog rotate"
 // is on and the Analogizer video type is
 //   0 RGBS        480i                      2 YPbPr   480i or 480p (menu)
+//   1 RGsB, 3 Y/C NTSC, 4 Y/C PAL   480i
 //   5..9 SVGA     640x480 (without rotation: the 31 kHz scandoubler)
-// RGsB and Y/C are always the native, unrotated picture.
 parameter ROTATE_FB = 1;
 
 wire [3:0]  ana_video_type;
@@ -750,15 +750,14 @@ assign cram1_cre = 0;
 assign cram1_ce1_n = 1;
 
 generate if (ROTATE_FB) begin : g_rotate
-    wire rot_type = ana_video_type == 4'd0 || ana_video_type == 4'd2 ||
-                    (ana_video_type >= 4'd5 && ana_video_type <= 4'd9);
+    wire rot_type = ana_video_type <= 4'd9;                     // every video mode
     reg       rot_ena = 1'b0, rot_ccw = 1'b0;
     reg [1:0] rot_mode = 2'd0;
     always @(posedge clk_core) begin
         rot_ena  <= anarot != 2'd0 && rot_type;
         rot_ccw  <= anarot == 2'd2;
-        rot_mode <= ana_video_type == 4'd0 ? 2'd0 :
-                    ana_video_type == 4'd2 ? {1'b0, ypbpr480p} : 2'd2;
+        rot_mode <= ana_video_type >= 4'd5 ? 2'd2 :                      // SVGA: 640x480
+                    ana_video_type == 4'd2 ? {1'b0, ypbpr480p} : 2'd0;   // else 480i
     end
 
     wire        active, hb;

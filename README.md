@@ -59,7 +59,7 @@ The Pocket screen and the Dock show the game with the openFPGA scaler.
 The core is configured with **[Analogizer Toolbox](https://github.com/RndMnkIII/AnalogizerToolbox)**. Video modes, screen rotation and SNAC controllers are explained in detail in **[Analogizer.md](Analogizer.md)**. In short:
 
 * Without rotation (native picture): RGBS, RGsB, YPbPr, Y/C (NTSC and PAL) at 15 kHz, and the SVGA scandoubler (31 kHz, scanlines or HQ2x).
-* With rotation (picture upright on a horizontal screen): RGBS 480i, YPbPr 480i or 480p, and SVGA 640x480.
+* With rotation (picture upright on a horizontal screen): RGBS, RGsB and Y/C (NTSC and PAL) 480i, YPbPr 480i or 480p, and SVGA 640x480.
 * Controllers (two players at most): PSX, N64, NES/SNES, DB15 and PS/2 keyboard.
 
 ![Video modes and screen rotation](docs/pocket_video_modes.png)
