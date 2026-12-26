@@ -2,7 +2,7 @@
 
 ![Ikari Warriors / Victory Road](docs/ikariwarriors_banner.png)
 
-openFPGA core **RndMnkIII.IkariWarriors** for the Analogue Pocket, version 1.2.0, with support for the Analogizer adapter by @RndMnkIII: analog video to CRT TVs and monitors, and SNAC controllers.
+openFPGA core **RndMnkIII.IkariWarriors** for the Analogue Pocket, version 1.2.1, with support for the Analogizer adapter by @RndMnkIII: analog video to CRT TVs and monitors, and SNAC controllers.
 
 > **This core is a port of the original MiSTer core by @RndMnkIII, [Arcade-IkariWarriors_MiSTer](https://github.com/RndMnkIII/Arcade-IkariWarriors_MiSTer).** The recreation of the arcade hardware is the same code, taken directly from that repository. This repository holds only what is specific to the Analogue Pocket.
 
@@ -50,7 +50,7 @@ The original rotary joystick is emulated with L and R. The keyboard is a PS/2 ke
 * **Analog rotate**: Off, 90 CW or 90 CCW. Affects the Analogizer output only.
 * **Rotated YPbPr**: 480i or 480p.
 * **Rotated filter**: Sharp (one source row per line) or Smooth (blends the two rows a line covers: less flicker in 480i, more even scaling, slightly softer).
-* **SNAC pads**: player assignment of the SNAC controllers, or as set in `analogizer.bin`.
+* The players of the SNAC controllers are assigned only in `analogizer.bin`.
 * **DIP** switches of the arcade board: no kill, fire buttons, lives, coins A and B, difficulty, game mode, bonus life and continue.
 
 The Pocket screen and the Dock show the game with the openFPGA scaler.

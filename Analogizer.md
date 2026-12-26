@@ -25,7 +25,7 @@ Contents:
 |---|---|
 | Video mode | One of the modes in [section 3](#3-video-modes). |
 | SNAC controller | The type of controller on the SNAC port ([section 8](#8-snac-controllers)). |
-| SNAC assignment | Which player each SNAC controller is. The core menu option **SNAC pads** can replace it. |
+| SNAC assignment | Which player each SNAC controller is. |
 | Pocket screen blanking | Turns the Pocket screen black while the analog output is used. |
 
 ## 3. Video modes
@@ -126,7 +126,7 @@ At most two players. The controller type comes from `analogizer.bin`:
 | N64 | 1 or 2 |
 | PS/2 keyboard (with NES, SNES or DB15 on the pass-through, or alone) | Keyboard: P1 and P2 keys. With NES or SNES: one pad only, as player 1 |
 
-* **Player assignment**: as set in `analogizer.bin`, or with the core menu option **SNAC pads**: 1st > P1, 1st > P2, 1>P1 2>P2, or 1>P2 2>P1.
+* **Player assignment**: only as set in `analogizer.bin`.
 * A player who is assigned a SNAC controller is played with it. A player without one keeps the Pocket controls, or the pad in the Dock.
 * **PS/2 keyboard** (the PS/2 SNAC adapter): the key map is in the [README](README.md#controls). With the PS/2 SNAC adapter, only one NES or SNES pad can be used, on its pass-through. That pad is player 1, together with the P1 keys: the core takes player 1 input from both at the same time. The P2 keys control player 2. Without the PS/2 adapter, two NES or SNES pads can be used.
 * The rotary joystick of the arcade is emulated with two buttons: L / R on the Pocket, Z / X (P1) and Q / W (P2) on the keyboard. Its speed is set with **Rotary speed** in the core menu.

@@ -346,7 +346,6 @@ reg  [1:0]  anarot_74   = 2'd0;            // 0 off, 1 90 cw, 2 90 ccw
 reg         ypbpr480p_74 = 1'b0;           // rotated YPbPr: 0 480i, 1 480p
 reg         smooth_74   = 1'b0;            // rotated filter: 0 sharp, 1 smooth
 reg         native_74   = 1'b0;           // game speed: 0 NTSC 59.94 Hz, 1 native 61.47 Hz
-reg  [2:0]  padmap_74   = 3'd0;            // 0 analogizer.bin, 1..4 assignment 0..3
 reg  [16:0] hrst_cnt    = 17'd0;            // 1 ms
 wire        hrst_74     = (hrst_cnt != 17'd0);
 
@@ -361,7 +360,6 @@ always @(posedge clk_74a) begin
         32'hF100000C: ypbpr480p_74  <= bridge_wr_data[0];            // rotated YPbPr format
         32'hF100003C: native_74     <= bridge_wr_data[0];            // game speed
         32'hF1000040: smooth_74     <= bridge_wr_data[0];            // rotated filter
-        32'hF1000038: padmap_74     <= bridge_wr_data[2:0];          // SNAC pad players
         32'hF1000010: dsw_74[0]     <= bridge_wr_data[0];            // no-kill / invulnerability
         32'hF1000014: dsw_74[1]     <= bridge_wr_data[0];            // fire buttons
         32'hF1000018: dsw_74[3]     <= bridge_wr_data[0];            // lives
@@ -389,7 +387,6 @@ always @(posedge clk_74a) begin
     32'hF100000C: bridge_rd_data <= {31'd0, ypbpr480p_74};
     32'hF100003C: bridge_rd_data <= {31'd0, native_74};
     32'hF1000040: bridge_rd_data <= {31'd0, smooth_74};
-    32'hF1000038: bridge_rd_data <= {29'd0, padmap_74};
     32'hF1000010: bridge_rd_data <= {31'd0, dsw_74[0]};
     32'hF1000014: bridge_rd_data <= {31'd0, dsw_74[1]};
     32'hF1000018: bridge_rd_data <= {31'd0, dsw_74[3]};
@@ -879,7 +876,7 @@ analogizer_layer #(
     .video_type ( ana_video_type ),
     .alt_clk ( native_core ),
     .kbd_ena ( kbd_ena ), .kbd_code_new ( kbd_code_new ), .kbd_code ( kbd_code ),
-    .assign_ovr_en ( padmap_74 != 3'd0 ), .assign_ovr ( padmap_74[1:0] - 2'd1 ),
+    .assign_ovr_en ( 1'b0 ), .assign_ovr ( 2'd0 ),          // players: analogizer.bin only
     .rot_sel ( rot_sel ), .rot_ce ( rot_ce ), .rot_rgb ( rot_rgb ),
     .rot_hs ( rot_hs ), .rot_vs ( rot_vs ), .rot_cs ( rot_cs ), .rot_de ( rot_de ),
 

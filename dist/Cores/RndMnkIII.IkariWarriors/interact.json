@@ -118,44 +118,13 @@
                 ]
             },
             {
-                "name": "SNAC pads",
-                "id": 15,
-                "type": "list",
-                "enabled": true,
-                "persist": true,
-                "address": "0xF1000038",
-                "defaultval": 0,
-                "options": [
-                    {
-                        "value": 0,
-                        "name": "Analogizer.bin"
-                    },
-                    {
-                        "value": 1,
-                        "name": "1st > P1"
-                    },
-                    {
-                        "value": 2,
-                        "name": "1st > P2"
-                    },
-                    {
-                        "value": 3,
-                        "name": "1>P1 2>P2"
-                    },
-                    {
-                        "value": 4,
-                        "name": "1>P2 2>P1"
-                    }
-                ]
-            },
-            {
                 "name": "DIP: No kill",
-                "id": 3,
+                "id": 23,
                 "type": "list",
                 "enabled": true,
                 "persist": true,
                 "address": "0xF1000010",
-                "defaultval": 1,
+                "defaultval": 0,
                 "options": [
                     {
                         "value": 1,
@@ -169,12 +138,12 @@
             },
             {
                 "name": "DIP: Fire buttons",
-                "id": 4,
+                "id": 24,
                 "type": "list",
                 "enabled": true,
                 "persist": true,
                 "address": "0xF1000014",
-                "defaultval": 1,
+                "defaultval": 0,
                 "options": [
                     {
                         "value": 1,
@@ -188,12 +157,12 @@
             },
             {
                 "name": "DIP: Lives",
-                "id": 5,
+                "id": 25,
                 "type": "list",
                 "enabled": true,
                 "persist": true,
                 "address": "0xF1000018",
-                "defaultval": 1,
+                "defaultval": 0,
                 "options": [
                     {
                         "value": 1,
@@ -207,7 +176,7 @@
             },
             {
                 "name": "DIP: Coin A",
-                "id": 6,
+                "id": 26,
                 "type": "list",
                 "enabled": true,
                 "persist": true,
@@ -234,7 +203,7 @@
             },
             {
                 "name": "DIP: Coin B",
-                "id": 7,
+                "id": 27,
                 "type": "list",
                 "enabled": true,
                 "persist": true,
@@ -261,12 +230,12 @@
             },
             {
                 "name": "DIP: Difficulty",
-                "id": 8,
+                "id": 28,
                 "type": "list",
                 "enabled": true,
                 "persist": true,
                 "address": "0xF1000024",
-                "defaultval": 3,
+                "defaultval": 0,
                 "options": [
                     {
                         "value": 3,
@@ -288,12 +257,12 @@
             },
             {
                 "name": "DIP: Game mode",
-                "id": 9,
+                "id": 29,
                 "type": "list",
                 "enabled": true,
                 "persist": true,
                 "address": "0xF1000028",
-                "defaultval": 3,
+                "defaultval": 0,
                 "options": [
                     {
                         "value": 3,
@@ -315,12 +284,12 @@
             },
             {
                 "name": "DIP: Bonus life",
-                "id": 10,
+                "id": 30,
                 "type": "list",
                 "enabled": true,
                 "persist": true,
                 "address": "0xF100002C",
-                "defaultval": 7,
+                "defaultval": 0,
                 "options": [
                     {
                         "value": 7,
@@ -354,12 +323,12 @@
             },
             {
                 "name": "DIP: Continue",
-                "id": 11,
+                "id": 31,
                 "type": "list",
                 "enabled": true,
                 "persist": true,
                 "address": "0xF1000030",
-                "defaultval": 1,
+                "defaultval": 0,
                 "options": [
                     {
                         "value": 1,
