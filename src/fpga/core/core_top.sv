@@ -849,7 +849,6 @@ analogizer_layer #(
     .PAL_PHASE_INC    ( 40'd93273095435 ),   // 4.433619 MHz * 2^40 / 52.263896 MHz
     .NTSC_PHASE_INC_ALT ( 40'd73428196822 ),   // the same at 53.6 MHz (native speed)
     .PAL_PHASE_INC_ALT  ( 40'd90948053053 ),
-    .COLORBURST_RANGE ( {7'd44, 10'd217, 10'd261} ),
     .CONFIG_SLOT_ID   ( 16'd10 ),
     .CONFIG_ADDR      ( 8'hF7 ),
     .N64_PADS         ( 2 )

@@ -2,6 +2,11 @@ First release of **Ikari Warriors / Victory Road for Analogue Pocket**, a port o
 
 Supported sets: Ikari Warriors, Ikari (Japan), Victory Road and Dogou Souken.
 
+## Changes in 1.2.2
+
+* **Y/C** (NTSC and PAL), rotated and not rotated: the colour burst now has the standard start and length (NTSC 9 cycles from 5.3 µs, PAL 10 cycles from 5.6 µs); before it lasted about 12 and 18 cycles. Fixed a wrong term in the V colour component.
+* Checked in simulation, not tested on hardware. Y/C PAL still sends PAL 60, so the TV must accept it.
+
 ## Changes in 1.2.1
 
 * Two players: each player now uses their own action buttons. The DIP switch defaults of the menu were wrong, so the game started with **Fire buttons: Common**.
@@ -45,7 +50,7 @@ Yamaha Y8950 (MSX-AUDIO) with its ADPCM unit, for the digitized voices and sound
 Two players at most: DB15 arcade sticks, NES / SNES (one or two pads), PSX, N64, and PS/2 keyboard (alone or with a NES, SNES or DB15 pad on the pass-through). With the PS/2 SNAC adapter only one NES or SNES pad can be used, and it is player 1 together with the P1 keys of the keyboard: the core takes player 1 input from both at the same time. Players are assigned only in `analogizer.bin`.
 
 ## Installation
-1. Unzip `IkariWarriors-Pocket-1.2.1.zip` onto the root of the SD card.
+1. Unzip `IkariWarriors-Pocket-1.2.2.zip` onto the root of the SD card.
 2. Build the ROM files from your own MAME sets (no ROMs are distributed):
    ```
    git clone --recursive https://github.com/RndMnkIII/IkariWarriors_Pocket

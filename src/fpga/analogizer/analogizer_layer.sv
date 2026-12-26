@@ -48,7 +48,6 @@ module analogizer_layer #(
     parameter [39:0]  PAL_PHASE_INC    = 40'd0,       // round(4433618.75 * 2^40 / MASTER_CLK_FREQ)
     parameter [39:0]  NTSC_PHASE_INC_ALT = NTSC_PHASE_INC,  // used while alt_clk
     parameter [39:0]  PAL_PHASE_INC_ALT  = PAL_PHASE_INC,
-    parameter [26:0]  COLORBURST_RANGE = {7'd40, 10'd200, 10'd240}, // {start, NTSC end, PAL end} in clk_vid cycles
     parameter [15:0]  CONFIG_SLOT_ID   = 16'd10,      // data.json id of analogizer.bin
     parameter [7:0]   CONFIG_ADDR      = 8'hF7,       // data.json address 0xF7000000
     parameter integer N64_PADS         = 2,           // N64 pads (SNAC type 0x15) the core polls: 1..4 (ports above it are left alone)
@@ -213,6 +212,22 @@ reg [39:0] chroma_phase_inc = 40'd0;
 always @(posedge clk_vid) chroma_phase_inc <= pal_flag ? (alt_clk ? PAL_PHASE_INC_ALT : PAL_PHASE_INC)
                                                          : (alt_clk ? NTSC_PHASE_INC_ALT : NTSC_PHASE_INC);
 
+// Colour burst: NTSC 9 cycles from 5.3 us after the start of the sync pulse, PAL 10 cycles from
+// 5.6 us. The encoder counts from the end of the pulse: 256 clk_vid in the game raster, 246 in
+// the rotated 480i one. {start, NTSC end, PAL end}; alt_clk is the 53.6 MHz clock.
+reg [26:0] yc_burst = 27'd0;
+always @(posedge clk_vid)
+    case ({alt_clk, rot_sel, pal_flag})
+    3'b0_0_0: yc_burst <= {7'd21, 10'd152, 10'd0};
+    3'b0_0_1: yc_burst <= {7'd37, 10'd0,   10'd154};
+    3'b0_1_0: yc_burst <= {7'd31, 10'd162, 10'd0};
+    3'b0_1_1: yc_burst <= {7'd47, 10'd0,   10'd164};
+    3'b1_0_0: yc_burst <= {7'd28, 10'd162, 10'd0};
+    3'b1_0_1: yc_burst <= {7'd44, 10'd0,   10'd164};
+    3'b1_1_0: yc_burst <= {7'd38, 10'd172, 10'd0};
+    3'b1_1_1: yc_burst <= {7'd54, 10'd0,   10'd174};
+    endcase
+
 assign pocket_blank_screen = pocket_blank_screen_vid & analogizer_ena;
 assign video_type = analogizer_video_type;
 assign kbd_ena = analogizer_ena && snac_game_cont_type >= 5'hC && snac_game_cont_type <= 5'hF;
@@ -288,7 +303,7 @@ openFPGA_Pocket_Analogizer #(
     .analogizer_osd_out        (                       ),
     // Y/C encoder
     .CHROMA_PHASE_INC          ( chroma_phase_inc      ),
-    .COLORBURST_RANGE          ( COLORBURST_RANGE      ),
+    .COLORBURST_RANGE          ( yc_burst              ),
     .CHROMA_ADD                ( 5'd0                  ),
     .CHROMA_MUL                ( 5'd0                  ),
     .PALFLAG                   ( pal_flag              ),
