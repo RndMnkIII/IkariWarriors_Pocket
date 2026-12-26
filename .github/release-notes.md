@@ -2,6 +2,9 @@ First release of **Ikari Warriors / Victory Road for Analogue Pocket**, a port o
 
 Supported sets: Ikari Warriors, Ikari (Japan), Victory Road and Dogou Souken.
 
+## Changes in 1.2.0
+- **Analog rotate** now also works in **Y/C NTSC**, **Y/C PAL** and **RGsB**: the rotated picture is 480i, as in RGBS. Until now these modes always showed the native picture. Y/C PAL sends PAL colour on 525 lines at 59.94 Hz, so the TV must accept PAL 60. Not yet tested on real hardware.
+
 ## Changes in 1.1.0
 - New core menu option **Rotated filter** (**Sharp**, default, or **Smooth**) for the rotated Analogizer picture. Smooth blends the two source rows an output line covers: less 480i flicker and more even row heights, with a slightly softer picture. No added frame of latency. Sharp shows the same picture as before.
 
@@ -22,8 +25,8 @@ New core menu option **Analog rotate** (Off, 90 CW, 90 CCW): the vertical game i
 | RGBS | 240p, 15 kHz | 480i NTSC (equalising pulses, serrated vsync) |
 | YPbPr | 240p, 15 kHz | 480i or 480p (menu **Rotated YPbPr**) |
 | SVGA | Scandoubler, 31 kHz, scanlines 0 / 25 / 50 / 75 % or HQ2x | 640x480 VESA |
-| RGsB | 240p, 15 kHz | not rotated |
-| Y/C NTSC / PAL | 240p, 15 kHz | not rotated |
+| RGsB | 240p, 15 kHz | 480i |
+| Y/C NTSC / PAL | 240p, 15 kHz | 480i |
 
 With **Game speed** at NTSC 59.94 Hz (default) the rotated modes have exact NTSC, CEA-770.2 or VESA timing. **Native 61.47 Hz** runs the game at the original board speed.
 
@@ -34,7 +37,7 @@ Yamaha Y8950 (MSX-AUDIO) with its ADPCM unit, for the digitized voices and sound
 Two players at most: DB15 arcade sticks, NES / SNES (one or two pads), PSX, N64, and PS/2 keyboard (alone or with a NES, SNES or DB15 pad on the pass-through). With the PS/2 SNAC adapter only one NES or SNES pad can be used, and it is player 1 together with the P1 keys of the keyboard: the core takes player 1 input from both at the same time. Players are assigned in `analogizer.bin` or with the core menu option **SNAC pads**.
 
 ## Installation
-1. Unzip `IkariWarriors-Pocket-1.1.0.zip` onto the root of the SD card.
+1. Unzip `IkariWarriors-Pocket-1.2.0.zip` onto the root of the SD card.
 2. Build the ROM files from your own MAME sets (no ROMs are distributed):
    ```
    git clone --recursive https://github.com/RndMnkIII/IkariWarriors_Pocket

@@ -2,7 +2,7 @@
 
 ![Ikari Warriors / Victory Road](docs/ikariwarriors_banner.png)
 
-openFPGA core **RndMnkIII.IkariWarriors** for the Analogue Pocket, version 1.1.0, with support for the Analogizer adapter by @RndMnkIII: analog video to CRT TVs and monitors, and SNAC controllers.
+openFPGA core **RndMnkIII.IkariWarriors** for the Analogue Pocket, version 1.2.0, with support for the Analogizer adapter by @RndMnkIII: analog video to CRT TVs and monitors, and SNAC controllers.
 
 > **This core is a port of the original MiSTer core by @RndMnkIII, [Arcade-IkariWarriors_MiSTer](https://github.com/RndMnkIII/Arcade-IkariWarriors_MiSTer).** The recreation of the arcade hardware is the same code, taken directly from that repository. This repository holds only what is specific to the Analogue Pocket.
 
